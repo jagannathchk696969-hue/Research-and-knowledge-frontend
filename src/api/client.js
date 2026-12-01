@@ -1,8 +1,15 @@
 import axios from 'axios';
 
+const DEFAULT_PROD_BACKEND = 'https://research-and-knowledge-backend.onrender.com';
+
 function resolveApiBase() {
   const raw = String(import.meta.env.VITE_API_URL || '').trim();
-  if (!raw) return '/api';
+  if (!raw) {
+    if (import.meta.env.PROD && typeof window !== 'undefined' && !['localhost', '127.0.0.1'].includes(window.location.hostname)) {
+      return `${DEFAULT_PROD_BACKEND}/api`;
+    }
+    return '/api';
+  }
 
   const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
   const normalized = withProtocol.replace(/\/+$/, '').replace(/\/api$/i, '');
