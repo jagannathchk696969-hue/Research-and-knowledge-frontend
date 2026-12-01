@@ -15,3 +15,4 @@ npm run dev
 - Build command: `npm run build`
 - Output directory: `dist`
 - Environment variable: `VITE_API_URL=https://your-backend-url`
+
