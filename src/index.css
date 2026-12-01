@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --rx-navy: #0f172a;
+    --rx-blue: #2563eb;
+    --rx-violet: #7c3aed;
+    --rx-surface: #ffffff;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--rx-navy);
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  /* Ensure form inputs don't trigger iOS auto-zoom and maintain accessible touch targets */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(1rem, 1em);
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+}
+
+/* Native <dialog> modern top-layer styling & scroll containment */
+dialog:not([open]) {
+  display: none;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 0;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+  max-inline-size: min(92dvw, 38rem);
+  max-block-size: min(88dvh, 46rem);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Post-interaction validation states (:user-invalid + JS fallback) */
+.rx-field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.rx-field :is(input, textarea, select):is(:user-invalid, .user-invalid-fallback) + .rx-error-msg,
+.rx-field:has(:is(input, textarea, select):is(:user-invalid, .user-invalid-fallback)) .rx-error-msg {
+  display: flex;
+}
+
+.rx-field :is(input, textarea, select):user-valid {
+  border-color: #16a34a;
+}
+
+.rx-error-msg {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  color: #dc2626;
+  font-size: 0.8125rem;
+  margin-top: 0.375rem;
+}
+
+/* Visually hidden helper for screen reader announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Responsive container-aware data tables */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@container (width < 600px) {
+  .table-wrapper.responsive-cards table,
+  .table-wrapper.responsive-cards thead,
+  .table-wrapper.responsive-cards tbody,
+  .table-wrapper.responsive-cards tr,
+  .table-wrapper.responsive-cards th,
+  .table-wrapper.responsive-cards td {
+    display: block;
+  }
+
+  .table-wrapper.responsive-cards thead {
+    display: none;
+  }
+
+  .table-wrapper.responsive-cards tbody tr {
+    margin-block-end: 0.875rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    background: #ffffff;
+  }
+
+  .table-wrapper.responsive-cards tbody td {
+    padding: 0.375rem 0;
+    border: 0;
+  }
+
+  .table-wrapper.responsive-cards tbody td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: #475569;
+  }
+}
+
+/* Tab indicator via border (accessible beyond color alone) */
+.rx-tab {
+  position: relative;
+}
+.rx-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid #2563eb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Report Markdown typography */
+.rx-markdown {
+  color: #1e293b;
+  line-height: 1.75;
+  font-size: 0.975rem;
+}
+
+.rx-markdown h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.rx-markdown h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.rx-markdown h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.rx-markdown p {
+  margin-bottom: 0.9rem;
+}
+
+.rx-markdown ul,
+.rx-markdown ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.rx-markdown ul {
+  list-style-type: disc;
+}
+
+.rx-markdown ol {
+  list-style-type: decimal;
+}
+
+.rx-markdown li {
+  margin-bottom: 0.4rem;
+}
+
+.rx-markdown strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.rx-markdown hr {
+  border-color: #e2e8f0;
+  margin: 2rem 0;
+}
+
+.rx-markdown blockquote {
+  border-left: 3px solid #2563eb;
+  padding-left: 1rem;
+  color: #475569;
+  font-style: italic;
+  margin: 1rem 0;
+}
+
